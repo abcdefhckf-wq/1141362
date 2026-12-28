@@ -111,7 +111,6 @@ const plus = (n) => { const d = new Date(Date.now() + n * 86400000); return `${d
   const bad = await qc('POST', '/api/issues', {});
   ok('TC-14b', '既有輸入檢查照舊（空白登記被擋下）', bad.status === 400);
   const fails = results.filter((x) => !x.pass).length;
-  fs.writeFileSync('/home/claude/work/test_results.json', JSON.stringify(results, null, 1));
   console.log(`\n${results.length - fails}/${results.length} 通過`);
   srv.kill(); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error(e); srv.kill(); process.exit(2); });
